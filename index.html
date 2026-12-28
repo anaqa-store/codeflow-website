@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeFlow 2027 | مواقع إلكترونية احترافية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="promo-banner" id="promoBanner">
+    <span data-i18n="promo_text">🔥 خصم 20% لأول 3 عملاء هذا الشهر!</span>
+    <button id="closePromo">✕</button>
+  </div>
+
+  <div id="preloader">
+    <div class="pre-logo">Code<span>Flow</span></div>
+    <div class="pre-bar"><div class="pre-fill"></div></div>
+  </div>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="mouse-glow" id="mouseGlow"></div>
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#1e3a8a"/>
+          <path d="M13 14L7 20L13 26" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27 14L33 20L27 26" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 12L18 28" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Code<span style="color: #38bdf8;">Flow</span></span>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a href="#services" data-i18n="nav_services">الخدمات</a>
+        <a href="#process" data-i18n="nav_process">خطوات العمل</a>
+        <a href="#pricing" data-i18n="nav_pricing">الأسعار</a>
+        <a href="#work" data-i18n="nav_work">أعمالنا</a>
+        <a href="#faq" data-i18n="nav_faq">الأسئلة</a>
+        <a href="#contact" data-i18n="nav_contact">اطلب الآن</a>
+      </nav>
+
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" title="Theme">🌙</button>
+        <div class="lang-switcher">
+          <button onclick="setLang('ar')" id="btn-ar" class="lang-btn active">AR</button>
+          <button onclick="setLang('en')" id="btn-en" class="lang-btn">EN</button>
+          <button onclick="setLang('tr')" id="btn-tr" class="lang-btn">TR</button>
+        </div>
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="badge" data-i18n="hero_badge">🚀 متاح لمشاريع 2027</span>
+      <h1><span id="typingText" data-i18n="hero_title_typing">نبني مواقع سريعة وعصرية</span></h1>
+      <p data-i18n="hero_p">مواقع متجاوبة، سريعة، ومحسّنة لمحركات البحث — بأحدث التقنيات</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn ripple" data-i18n="hero_btn1">اطلب مشروعك الآن</a>
+        <a href="#work" class="btn-outline" data-i18n="hero_btn2">شاهد أعمالنا</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>HTML5</span><span>•</span><span>CSS3</span><span>•</span><span>JavaScript</span><span>•</span>
+      <span>React</span><span>•</span><span>Next.js</span><span>•</span><span>WordPress</span><span>•</span>
+      <span>Figma</span><span>•</span><span>Tailwind</span><span>•</span><span>SEO</span><span>•</span>
+      <span>HTML5</span><span>•</span><span>CSS3</span><span>•</span><span>JavaScript</span><span>•</span>
+      <span>React</span><span>•</span><span>Next.js</span><span>•</span><span>WordPress</span><span>•</span>
+      <span>Figma</span><span>•</span><span>Tailwind</span><span>•</span><span>SEO</span><span>•</span>
+    </div>
+  </div>
+
+  <section id="services" class="services reveal">
+    <div class="container">
+      <h2 data-i18n="services_title">خدماتنا</h2>
+      <div class="cards">
+        <div class="card tilt"><div class="icon">🌐</div><h3 data-i18n="service1_t">مواقع تعريفية</h3><p data-i18n="service1_p">موقع احترافي يعرض خدماتك</p></div>
+        <div class="card tilt"><div class="icon">🛒</div><h3 data-i18n="service2_t">متاجر إلكترونية</h3><p data-i18n="service2_p">متجر متكامل مع سلة ودفع</p></div>
+        <div class="card tilt"><div class="icon">⚡</div><h3 data-i18n="service3_t">تطبيقات ويب</h3><p data-i18n="service3_p">تطبيقات تفاعلية حسب طلبك</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process reveal">
+    <div class="container">
+      <h2 data-i18n="process_title">كيف نعمل؟</h2>
+      <div class="timeline">
+        <div class="step"><span>1</span><h3 data-i18n="step1_t">التواصل</h3><p data-i18n="step1_p">نتفق على الفكرة والمتطلبات</p></div>
+        <div class="step"><span>2</span><h3 data-i18n="step2_t">التصميم</h3><p data-i18n="step2_p">نصمم واجهة عصرية تناسب علامتك</p></div>
+        <div class="step"><span>3</span><h3 data-i18n="step3_t">البرمجة</h3><p data-i18n="step3_p">نكتب كوداً نظيفاً وسريعاً</p></div>
+        <div class="step"><span>4</span><h3 data-i18n="step4_t">التسليم</h3><p data-i18n="step4_p">نسلمك الموقع جاهزاً مع الدعم</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why reveal">
+    <div class="container">
+      <h2 data-i18n="why_title">لماذا تختار CodeFlow؟</h2>
+      <div class="cards">
+        <div class="card tilt"><div class="icon">⚡</div><h3 data-i18n="why1_t">سرعة فائقة</h3><p data-i18n="why1_p">مواقع خفيفة تفتح في أقل من ثانية</p></div>
+        <div class="card tilt"><div class="icon">📱</div><h3 data-i18n="why2_t">متجاوب 100%</h3><p data-i18n="why2_p">يعمل بشكل مثالي على الجوال والكمبيوتر</p></div>
+        <div class="card tilt"><div class="icon">🔍</div><h3 data-i18n="why3_t">SEO متقدم</h3><p data-i18n="why3_p">تصدر نتائج البحث بسهولة</p></div>
+        <div class="card tilt"><div class="icon">🛡️</div><h3 data-i18n="why4_t">أمان ودعم</h3><p data-i18n="why4_p">حماية كاملة ودعم فني مستمر</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="clients-marquee">
+    <div class="clients-track">
+      <span>TechCorp</span><span>ShopHub</span><span>EduPro</span><span>Foodly</span><span>BookingX</span><span>DesignLab</span>
+      <span>TechCorp</span><span>ShopHub</span><span>EduPro</span><span>Foodly</span><span>BookingX</span><span>DesignLab</span>
+    </div>
+  </div>
+
+  <section id="stats" class="stats reveal">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><h3 class="counter" data-target="50">+0</h3><p data-i18n="stat1">مشروع مكتمل</p></div>
+        <div class="stat"><h3 class="counter" data-target="99">0%</h3><p data-i18n="stat2">رضا العملاء</p></div>
+        <div class="stat"><h3 class="counter" data-target="5">+0</h3><p data-i18n="stat3">سنوات خبرة</p></div>
+        <div class="stat"><h3>24/7</h3><p data-i18n="stat4">دعم فني</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing reveal">
+    <div class="container">
+      <h2 data-i18n="pricing_title">باقات الأسعار</h2>
+      <div class="cards">
+        <div class="card price-card tilt">
+          <h3 data-i18n="plan1_t">الباقة الأساسية</h3>
+          <div class="price">$99</div>
+          <p data-i18n="plan1_p">صفحة واحدة متجاوبة + نموذج تواصل</p>
+          <a href="#contact" class="btn ripple" data-i18n="plan_btn">اطلب هذه الباقة</a>
+        </div>
+        <div class="card price-card featured tilt">
+          <span class="featured-tag" data-i18n="plan_featured">الأكثر طلباً 🔥</span>
+          <h3 data-i18n="plan2_t">الباقة الاحترافية</h3>
+          <div class="price">$199</div>
+          <p data-i18n="plan2_p">موقع متعدد الأقسام + SEO + سرعة عالية</p>
+          <a href="#contact" class="btn ripple" data-i18n="plan_btn">اطلب هذه الباقة</a>
+        </div>
+        <div class="card price-card tilt">
+          <h3 data-i18n="plan3_t">الباقة المتكاملة</h3>
+          <div class="price">$399</div>
+          <p data-i18n="plan3_p">متجر إلكتروني كامل + لوحة تحكم + دعم</p>
+          <a href="#contact" class="btn ripple" data-i18n="plan_btn">اطلب هذه الباقة</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work reveal">
+    <div class="container">
+      <h2 data-i18n="work_title">أعمالنا</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">الكل</button>
+        <button class="filter-btn" data-filter="web" data-i18n="filter_web">مواقع</button>
+        <button class="filter-btn" data-filter="store" data-i18n="filter_store">متاجر</button>
+        <button class="filter-btn" data-filter="app" data-i18n="filter_app">تطبيقات</button>
+      </div>
+      <div class="cards" id="workCards">
+        <div class="card project-card tilt" data-category="store">
+          <div class="browser-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="mockup"><div class="mock-hero"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
+          <h3 data-i18n="work1_t">متجر ملابس</h3><p data-i18n="work1_p">متجر إلكتروني متكامل</p>
+        </div>
+        <div class="card project-card tilt" data-category="web">
+          <div class="browser-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="mockup"><div class="mock-hero"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
+          <h3 data-i18n="work2_t">موقع شركة</h3><p data-i18n="work2_p">موقع تعريفي احترافي</p>
+        </div>
+        <div class="card project-card tilt" data-category="app">
+          <div class="browser-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="mockup"><div class="mock-hero"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
+          <h3 data-i18n="work3_t">تطبيق حجز</h3><p data-i18n="work3_p">نظام حجوزات تفاعلي</p>
+        </div>
+        <div class="card project-card tilt" data-category="store">
+          <div class="browser-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="mockup"><div class="mock-hero"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
+          <h3 data-i18n="work4_t">متجر إلكتروني</h3><p data-i18n="work4_p">متجر متكامل مع دفع</p>
+        </div>
+        <div class="card project-card tilt" data-category="web">
+          <div class="browser-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="mockup"><div class="mock-hero"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
+          <h3 data-i18n="work5_t">موقع مطعم</h3><p data-i18n="work5_p">موقع عصري مع قائمة طعام</p></div>
+        <div class="card project-card tilt" data-category="app">
+          <div class="browser-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="mockup"><div class="mock-hero"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
+          <h3 data-i18n="work6_t">لوحة تحكم</h3><p data-i18n="work6_p">لوحة إدارة متكاملة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs" class="certs reveal">
+    <div class="container">
+      <h2 data-i18n="certs_title">شهادات وجوائز</h2>
+      <div class="cards">
+        <div class="card tilt"><div class="icon">🏆</div><h3 data-i18n="cert1_t">أفضل مطور 2026</h3><p data-i18n="cert1_p">جائزة التميز من مجتمع المطورين</p></div>
+        <div class="card tilt"><div class="icon">🎖️</div><h3 data-i18n="cert2_t">شهادة Google</h3><p data-i18n="cert2_p">UX Design Certified</p></div>
+        <div class="card tilt"><div class="icon">⭐</div><h3 data-i18n="cert3_t">تقييم 5 نجوم</h3><p data-i18n="cert3_p">من أكثر من 50 عميلاً</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" class="blog reveal">
+    <div class="container">
+      <h2 data-i18n="blog_title">آخر المقالات</h2>
+      <div class="cards">
+        <div class="card tilt"><h3 data-i18n="blog1_t">لماذا تحتاج موقعاً في 2027؟</h3><p data-i18n="blog1_p">دليلك الشامل لأهمية الوجود الرقمي</p></div>
+        <div class="card tilt"><h3 data-i18n="blog2_t">7 نصائح لتحسين SEO</h3><p data-i18n="blog2_p">تصدر نتائج جوجل بخطوات بسيطة</p></div>
+        <div class="card tilt"><h3 data-i18n="blog3_t">كيف تختار مستضيفاً؟</h3><p data-i18n="blog3_p">مقارنة بين أفضل الاستضافات</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials reveal">
+    <div class="container">
+      <h2 data-i18n="test_title">ماذا يقول عملاؤنا؟</h2>
+      <div class="slider">
+        <div class="slide active">
+          <p data-i18n="test1_p">"عمل احترافي وسريع، والنتيجة فاقت التوقعات."</p>
+          <h4 data-i18n="test1_n">— أحمد، صاحب متجر</h4>
+        </div>
+        <div class="slide">
+          <p data-i18n="test2_p">"تعامل راقٍ وتسليم في الوقت المحدد."</p>
+          <h4 data-i18n="test2_n">— سارة، مديرة تسويق</h4>
+        </div>
+        <div class="slide">
+          <p data-i18n="test3_p">"أفضل استثمار قمت به لمشروعي."</p>
+          <h4 data-i18n="test3_n">— خالد، مؤسس شركة</h4>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button id="prevSlide">‹</button>
+        <button id="nextSlide">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq reveal">
+    <div class="container">
+      <h2 data-i18n="faq_title">الأسئلة الشائعة</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq1_q">كم يستغرق تنفيذ الموقع؟</button>
+          <div class="faq-a"><p data-i18n="faq1_a">من 3 إلى 7 أيام حسب حجم المشروع.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq2_q">هل الموقع يشتغل على الجوال؟</button>
+          <div class="faq-a"><p data-i18n="faq2_a">نعم، جميع مواقعنا متجاوبة 100% مع كل الأجهزة.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq3_q">هل أحصل على دعم بعد التسليم؟</button>
+          <div class="faq-a"><p data-i18n="faq3_a">نعم، دعم فني مجاني لمدة شهر بعد التسليم.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq4_q">ما هي طرق الدفع المتاحة؟</button>
+          <div class="faq-a"><p data-i18n="faq4_a">تحويل بنكي، PayPal، أو USDT.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <div class="container">
+      <h2 data-i18n="contact_title">اطلب مشروعك الآن</h2>
+      <div class="contact-info">
+        <a href="tel:+905343283015" class="contact-item">📞 <span>+90 534 328 30 15</span></a>
+        <a href="https://wa.me/905343283015" target="_blank" class="contact-item">💬 <span>WhatsApp</span></a>
+        <a href="mailto:wwwbaseel518@gmail.com" class="contact-item">✉️ <span>wwwbaseel518@gmail.com</span></a>
+      </div>
+      <form id="orderForm">
+        <input type="text" id="orderName" placeholder="الاسم" data-i18n-ph="form_name" required>
+        <select id="orderService" required>
+          <option value="" disabled selected data-i18n="form_service">اختر الخدمة</option>
+          <option value="موقع تعريفي" data-i18n="opt1">موقع تعريفي</option>
+          <option value="متجر إلكتروني" data-i18n="opt2">متجر إلكتروني</option>
+          <option value="تطبيق ويب" data-i18n="opt3">تطبيق ويب</option>
+        </select>
+        <select id="orderBudget" required>
+          <option value="" disabled selected data-i18n="form_budget">الميزانية</option>
+          <option value="$99 - $199" data-i18n="bud1">99$ - 199$</option>
+          <option value="$200 - $399" data-i18n="bud2">200$ - 399$</option>
+          <option value="$400+" data-i18n="bud3">أكثر من 400$</option>
+        </select>
+        <input type="date" id="orderDate" required>
+        <textarea id="orderMsg" placeholder="تفاصيل المشروع" data-i18n-ph="form_msg" rows="4"></textarea>
+        <button type="submit" class="btn ripple" data-i18n="form_btn">إرسال الطلب عبر واتساب 🚀</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p id="footerCopy">© 2027 CodeFlow. جميع الحقوق محفوظة.</p>
+      <p style="margin-top: 8px;">
+        📞 <a href="tel:+905343283015" style="color:#38bdf8; text-decoration:none;">+90 534 328 30 15</a>
+        &nbsp;|&nbsp;
+        ✉️ <a href="mailto:wwwbaseel518@gmail.com" style="color:#38bdf8; text-decoration:none;">wwwbaseel518@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="whatsapp-wrap">
+    <span class="live-dot"></span>
+    <a href="https://wa.me/905343283015?text=مرحباً، أريد طلب موقع إلكتروني" target="_blank" class="whatsapp-float" aria-label="WhatsApp">💬</a>
+  </div>
+
+  <button class="back-top" id="backTop">↑</button>
+
+  <div class="activity-popup" id="activityPopup">
+    <span>🔥</span>
+    <div>
+      <strong id="popupName">أحمد من إسطنبول</strong>
+      <p data-i18n="popup_msg">طلب موقعاً قبل دقيقتين</p>
+    </div>
+  </div>
+
+  <!-- شات بوت -->
+  <div class="chat-widget">
+    <button class="chat-toggle" id="chatToggle">💬</button>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-header" data-i18n="chat_title">مساعد CodeFlow</div>
+      <div class="chat-body" id="chatBody">
+        <div class="chat-msg bot" data-i18n="chat_welcome">مرحباً! كيف أقدر أساعدك؟</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك..." data-i18n-ph="chat_placeholder">
+        <button id="chatSend">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
