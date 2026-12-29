@@ -1,27 +1,11 @@
-// شاشة التحميل
 window.addEventListener('load', () => {
   setTimeout(() => document.getElementById('preloader').classList.add('hide'), 1300);
 });
 
-// شريط الإعلان
 document.getElementById('closePromo').addEventListener('click', () => {
   document.getElementById('promoBanner').classList.add('hidden');
 });
 
-// الوضع الليلي/النهاري
-const themeToggle = document.getElementById('themeToggle');
-if (localStorage.getItem('theme') === 'light') {
-  document.body.classList.add('light');
-  themeToggle.textContent = '☀️';
-}
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('light');
-  const isLight = document.body.classList.contains('light');
-  themeToggle.textContent = isLight ? '☀️' : '🌙';
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
-});
-
-// إرسال الطلب
 document.getElementById('orderForm').addEventListener('submit', function(e) {
   e.preventDefault();
   const name = document.getElementById('orderName').value;
@@ -36,7 +20,6 @@ document.getElementById('orderForm').addEventListener('submit', function(e) {
   this.reset();
 });
 
-// شريط التقدم
 window.addEventListener('scroll', () => {
   const scrollTop = document.documentElement.scrollTop;
   const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -47,7 +30,6 @@ document.getElementById('backTop').addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// تأثيرات الظهور
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('active');
@@ -55,7 +37,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// عدادات
 const counters = document.querySelectorAll('.counter');
 const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -80,12 +61,10 @@ const counterObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 counters.forEach(c => counterObserver.observe(c));
 
-// الأسئلة
 document.querySelectorAll('.faq-q').forEach(q => {
   q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
 });
 
-// توهج الماوس + المؤشر
 const glow = document.getElementById('mouseGlow');
 const cursor = document.getElementById('customCursor');
 document.addEventListener('mousemove', (e) => {
@@ -99,7 +78,6 @@ document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
   el.addEventListener('mouseleave', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; });
 });
 
-// 3D Tilt
 document.querySelectorAll('.tilt').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -114,7 +92,6 @@ document.querySelectorAll('.tilt').forEach(card => {
   });
 });
 
-// Canvas
 const canvas = document.getElementById('bgCanvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -155,7 +132,6 @@ function animate() {
 }
 animate();
 
-// قائمة الجوال
 const hamburger = document.getElementById('hamburger');
 const nav = document.getElementById('mainNav');
 hamburger.addEventListener('click', () => nav.classList.toggle('open'));
@@ -163,7 +139,6 @@ nav.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => nav.classList.remove('open'));
 });
 
-// التنقل النشط
 const sections = document.querySelectorAll('section[id]');
 window.addEventListener('scroll', () => {
   let current = '';
@@ -176,7 +151,6 @@ window.addEventListener('scroll', () => {
   });
 });
 
-// فلترة المشاريع
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -192,7 +166,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
-// إشعارات النشاط
 const names = ['أحمد من إسطنبول', 'سارة من أنقرة', 'محمد من إزمير', 'ليلى من برلين', 'عمر من دبي', 'نور من لندن'];
 const popup = document.getElementById('activityPopup');
 const popupName = document.getElementById('popupName');
@@ -204,7 +177,6 @@ function showActivity() {
 setTimeout(showActivity, 5000);
 setInterval(showActivity, 15000);
 
-// السلايدر
 let currentSlide = 0;
 const slides = document.querySelectorAll('.slide');
 function showSlide(idx) { slides.forEach((s, i) => s.classList.toggle('active', i === idx)); }
@@ -216,7 +188,6 @@ document.getElementById('prevSlide').addEventListener('click', () => {
 });
 setInterval(() => { currentSlide = (currentSlide + 1) % slides.length; showSlide(currentSlide); }, 6000);
 
-// Ripple
 document.querySelectorAll('.ripple').forEach(btn => {
   btn.addEventListener('click', function(e) {
     const rect = this.getBoundingClientRect();
@@ -231,7 +202,6 @@ document.querySelectorAll('.ripple').forEach(btn => {
   });
 });
 
-// شات بوت
 const chatToggle = document.getElementById('chatToggle');
 const chatBox = document.getElementById('chatBox');
 const chatInput = document.getElementById('chatInput');
@@ -279,7 +249,6 @@ function getBotReply(text) {
   return 'شكراً لسؤالك! للتواصل المباشر: واتساب +90 534 328 30 15 😊';
 }
 
-// الترجمات (نفس النسخة السابقة + مفاتيح جديدة)
 const translations = {
   ar: {
     promo_text: "🔥 خصم 20% لأول 3 عملاء هذا الشهر!",
@@ -487,9 +456,6 @@ function setLang(lang) {
     if (translations[lang][key]) el.placeholder = translations[lang][key];
   });
 
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('btn-' + lang).classList.add('active');
-
   startTyping(translations[lang].hero_title_typing);
   localStorage.setItem('lang', lang);
 }
@@ -508,6 +474,28 @@ function startTyping(text) {
     }
   }, 50);
 }
+
+// قائمة اللغات المنسدلة
+const langMenu = document.getElementById('langMenu');
+const langToggle = document.getElementById('langToggle');
+
+langToggle.addEventListener('click', () => {
+  langMenu.classList.toggle('show');
+});
+
+langMenu.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const selectedLang = btn.dataset.lang;
+    setLang(selectedLang);
+    langMenu.classList.remove('show');
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.lang-dropdown')) {
+    langMenu.classList.remove('show');
+  }
+});
 
 // استرجاع اللغة المحفوظة
 const savedLang = localStorage.getItem('lang') || 'ar';
